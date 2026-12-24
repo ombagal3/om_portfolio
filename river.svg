@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+<defs>
+<path id="current" d="M188 77 L225 89 Q248 94 208 101 L96 125 Q69 132 104 138 L235 164 Q307 179 265 191 L155 230"/>
+<g id="ripple" fill="white"><rect x="-7" width="15" height="2"/><rect x="-3" y="3" width="6" height="2" opacity=".6"/></g>
+</defs>
+<g fill="#fff">
+<animate attributeName="opacity" values=".15;.95;.15" dur="2.7s" repeatCount="indefinite"/>
+<path d="M134 24h31v2h-31zM178 45h17v2h-17zM151 51h23v2h-23zM205 33h19v2h-19z"/>
+</g>
+<use href="#ripple" y="-2"><animateMotion dur="7.56s" begin="-0s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="0"><animateMotion dur="7.56s" begin="-0.84s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="2"><animateMotion dur="7.56s" begin="-1.68s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="-2"><animateMotion dur="7.56s" begin="-2.52s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="0"><animateMotion dur="7.56s" begin="-3.36s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="2"><animateMotion dur="7.56s" begin="-4.2s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="-2"><animateMotion dur="7.56s" begin="-5.04s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="0"><animateMotion dur="7.56s" begin="-5.88s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+<use href="#ripple" y="2"><animateMotion dur="7.56s" begin="-6.72s" repeatCount="indefinite"><mpath href="#current"/></animateMotion></use>
+</svg>
