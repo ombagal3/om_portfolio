@@ -114,21 +114,43 @@
   // All frames line up at the rock, with the backpack resting beside the boots.
   const deskFrames=[
     [90,30,330,444,305],[570,30,330,444,785],[1050,30,340,444,1265],
-    [65,545,430,450,297],[550,545,430,450,777],[1040,545,430,450,1264]
+    [550,545,430,450,777],[1040,545,430,450,1264]
   ]
   function work(t){
     const typing=t-12.55
-    const frame=t<10.95?0:t<11.45?1:t<12?2:t<12.55?3:4+Number(typing%3.7>2.7)
+    const frame=t<10.95?0:t<11.45?1:t<12?2:3+Number(typing%3.7>2.7)
     const [left,top,w,h,anchor]=deskFrames[frame]
     ctx.save()
     ctx.scale(.39,.39)
     ctx.translate(-anchor,frame<3?-463:-976)
-    ctx.drawImage(laptop,left,top,w,h,left,top,w,h)
+    if(frame<3){
+      ctx.drawImage(laptop,left,top,w,h,left,top,w,h)
+    } else {
+      // Keep a single rigid display anchored to the keyboard throughout opening and typing.
+      const offset=frame===3?0:482
+      const lid=new Path2D('M560 715 H658 L681 799 L646 804 L641 814 L607 822 L560 822 Z')
+      const body=new Path2D(lid)
+      body.rect(left-offset,top,w,h)
+      ctx.save()
+      ctx.translate(offset,0)
+      ctx.clip(body,'evenodd')
+      ctx.drawImage(laptop,left,top,w,h,left-offset,top,w,h)
+      ctx.restore()
+
+      // Keep the lid upright from the first frame on the lap.
+      ctx.save()
+      ctx.translate(offset+607,822)
+      ctx.transform(1,0,-.30,1,0,0)
+      ctx.translate(-607,-822)
+      ctx.clip(lid)
+      ctx.drawImage(laptop,560,715,121,107,560,715,121,107)
+      ctx.restore()
+    }
     if(typing>=0){
       // Screen contents and individual key presses move independently of the head.
       ctx.save()
-      ctx.translate(frame===4?588:1070,744)
-      ctx.transform(1,-.035,.26,1,0,0)
+      ctx.translate(frame===3?611:1093,744)
+      ctx.transform(1,-.035,-.04,1,0,0)
       ctx.fillStyle='#152c51'
       ctx.fillRect(0,0,53,69)
       const chars=Math.floor(typing*16)%43
@@ -137,7 +159,7 @@
         ctx.fillRect(4,i*10+6,i===5?chars:[38,22,31,18,41][i],4)
       }
       ctx.restore()
-      const hand=frame===4?646:1139
+      const hand=frame===3?646:1139
       const press=typing%3.7<2.7?Math.sin(t*21)*4:0
       ctx.drawImage(laptop,hand,800,60,26,hand,800+press,60,26)
       ctx.drawImage(laptop,hand+48,789,34,18,hand+48,789-press,34,18)
@@ -248,5 +270,3 @@
     }).observe(home)
   })
 })()
-
-
