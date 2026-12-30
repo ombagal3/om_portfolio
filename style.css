@@ -36,6 +36,11 @@ article{padding:28px;border:3px solid;border-radius:14px;box-shadow:0 6px;displa
 .art{margin:-28px -28px 26px;display:grid;place-items:center;height:175px;border-bottom:3px solid;background:#a6ddff}
 .crm{background:#ffde76}.hr{background:#c7baff}.suite{background:#aff0bb}
 .art svg{width:110px;filter:drop-shadow(0 6px #15285130)}
+.health{background:#9ee8e5}
+@media(min-width:851px){
+  .healthsphere{grid-column:1/-1;display:grid;grid-template-columns:28% 1fr;column-gap:28px}
+  .healthsphere .art{grid-row:1/4;height:auto;margin:-28px 0 -28px -28px;border:0;border-right:3px solid}
+}
 h3{font-size:clamp(23px,2.2vw,32px);line-height:1.2;letter-spacing:-.04em;margin:0 0 8px}
 p{margin:10px 0 20px}
 article a{margin-top:auto;color:#1556b5;font-weight:bold}
